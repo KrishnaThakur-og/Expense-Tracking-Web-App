@@ -1,0 +1,23 @@
+--- PhonePe Scan ---
+{
+  "amount": 1250.5,
+  "date": "2026-07-06",
+  "category": "Other",
+  "receiver": "Aravind Sharma",
+  "upiId": "aravind.sharma@ybl",
+  "transactionId": "T2607061245009999999999",
+  "paymentApp": "PhonePe",
+  "notes": "Scanned transaction via PhonePe"
+}
+
+--- Google Pay Scan ---
+{
+  "amount": 450,
+  "date": "2026-07-05",
+  "category": "Food",
+  "receiver": "Swiggy Instamart Delivery",
+  "upiId": "instamart@okhdfcbank",
+  "transactionId": "312345678901",
+  "paymentApp": "Google Pay",
+  "notes": "Scanned transaction via Google Pay"
+}

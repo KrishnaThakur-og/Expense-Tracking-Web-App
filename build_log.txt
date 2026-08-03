@@ -1,0 +1,29 @@
+
+> expense-tracking@0.0.0 build
+> vite build
+
+[36mvite v8.1.3 [32mbuilding client environment for production...[36m[39m
+[2Ktransforming...Found 1 warning while optimizing generated CSS:
+
+[2m│   background: rgba(192, 132, 252, 0.3);[22m
+[2m│ }[22m
+[2m│[22m @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+[2m┆[22m        [33m[2m^--[22m @import rules must precede all rules aside from @charset and @layer statements[39m
+[2m┆[22m
+[2m│ @property --tw-translate-x {[22m
+[2m│   syntax: "*";[22m
+
+✓ 2767 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                            0.70 kB │ gzip:   0.42 kB
+dist/assets/index-kYltZGPL.css            50.36 kB │ gzip:   8.64 kB
+dist/assets/confetti.module-BNrpc5tm.js   10.57 kB │ gzip:   4.20 kB
+dist/assets/index-7VilwjB_.js            780.64 kB │ gzip: 234.22 kB
+
+[32m✓ built in 870ms[39m
+[33m[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
