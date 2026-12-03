@@ -2,6 +2,8 @@
 
 A fast, modern web app for tracking your income and expenses, built with **React** and **Vite**. Log transactions, keep your spending organized, and get a clear picture of where your money goes.
 
+🔗 Live Demo: expense-tracking-delta-ten.vercel.app
+
 
 ---
 
@@ -22,7 +24,6 @@ A fast, modern web app for tracking your income and expenses, built with **React
 | Framework   | [React](https://react.dev/) |
 | Build tool  | [Vite](https://vite.dev/) |
 | Linting     | [Oxlint](https://oxc.rs/docs/guide/usage/linter) |
-| OCR         | OCR library for receipt text extraction  |
 
 ## 📁 Project Structure
 
