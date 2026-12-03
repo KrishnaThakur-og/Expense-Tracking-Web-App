@@ -1,6 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
 @import "tailwindcss";
-
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=SF+Pro+Display:wght@300;400;500;600;700&display=swap');
 
 /* ══════════════════════════════════════════════════════════
    DESIGN TOKENS
@@ -242,6 +241,7 @@
 ══════════════════════════════════════════════════════════ */
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 *,
@@ -256,17 +256,19 @@ body {
   color: var(--text-primary);
   margin: 0;
   padding: 0;
-  overflow-x: hidden;
+  overflow-x: clip;
   transition: background-color 0.4s ease, color 0.3s ease;
   min-height: 100vh;
+  min-height: 100dvh;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* ══════════════════════════════════════════════════════════
    LIQUID GLASS CORE COMPONENTS
 ══════════════════════════════════════════════════════════ */
-
+@layer components {
 /* ── Main panel ─────────────────────────────────────── */
 .glass-panel {
   position: relative;
@@ -302,11 +304,6 @@ body {
   pointer-events: none;
 }
 
-.glass-panel:hover {
-  background: var(--glass-bg-hover);
-  box-shadow: var(--glass-shadow-hover);
-}
-
 /* ── Light card variant ──────────────────────────────── */
 .glass-card {
   position: relative;
@@ -328,11 +325,6 @@ body {
   background: var(--glass-shine);
   pointer-events: none;
   z-index: 0;
-}
-
-.glass-card:hover {
-  transform: translateY(-3px) scale(1.005);
-  box-shadow: var(--glass-shadow-hover);
 }
 
 /* ── Navigation bar ──────────────────────────────────── */
@@ -393,11 +385,7 @@ body {
   inset: 0;
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), transparent);
   border-radius: inherit;
-}
-
-.btn-primary:hover {
-  box-shadow: 0 6px 30px rgba(139, 92, 246, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.20);
-  transform: translateY(-2px) scale(1.02);
+  pointer-events: none;
 }
 
 .btn-primary:active {
@@ -425,11 +413,6 @@ body {
   transition: all 0.22s ease;
 }
 
-.btn-glass:hover {
-  background: var(--glass-bg-hover);
-  box-shadow: var(--glass-shadow-hover);
-}
-
 /* ══════════════════════════════════════════════════════════
    INPUTS
 ══════════════════════════════════════════════════════════ */
@@ -440,11 +423,17 @@ body {
   border-radius: 14px;
   padding: 0.725rem 1rem;
   color: var(--text-primary);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-family: var(--font-sans);
   backdrop-filter: blur(12px);
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
   outline: none;
+}
+
+@media (min-width: 640px) {
+  .glass-input {
+    font-size: 0.9375rem;
+  }
 }
 
 .glass-input::placeholder {
@@ -484,6 +473,26 @@ body {
   border-color: #f43f5e !important;
   box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.25) !important;
   background: rgba(244, 63, 94, 0.07) !important;
+}
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .glass-panel:hover {
+    background: var(--glass-bg-hover);
+    box-shadow: var(--glass-shadow-hover);
+  }
+  .glass-card:hover {
+    transform: translateY(-3px) scale(1.005);
+    box-shadow: var(--glass-shadow-hover);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 6px 30px rgba(139, 92, 246, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+    transform: translateY(-2px) scale(1.02);
+  }
+  .btn-glass:hover {
+    background: var(--glass-bg-hover);
+    box-shadow: var(--glass-shadow-hover);
+  }
 }
 
 /* ══════════════════════════════════════════════════════════

@@ -30,6 +30,10 @@ function ThemeProvider({ children }) {
     } else {
       document.documentElement.classList.remove('dark');
     }
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', theme === 'dark' ? '#070d1f' : '#e8edf5');
+    }
     localStorage.setItem('liquitrack_theme', theme);
   }, [theme]);
 
@@ -61,6 +65,11 @@ function SettingsPanel() {
   const [budget, setBudget] = useState(user?.monthlyBudget || 10000);
   const [saved, setSaved] = useState(false);
 
+  useEffect(() => {
+    setName(user?.name || '');
+    setBudget(user?.monthlyBudget || 10000);
+  }, [user]);
+
   const handleSave = (e) => {
     e.preventDefault();
     updateProfile(name, user?.phone || '', budget);
@@ -75,15 +84,15 @@ function SettingsPanel() {
       className="max-w-md mx-auto flex flex-col gap-5"
     >
       {/* Profile card */}
-      <div className="glass-panel rounded-[24px] p-6">
-        <div className="flex items-center gap-3 mb-5">
-          <div className="w-10 h-10 rounded-full flex items-center justify-center"
+      <div className="glass-panel rounded-[24px] p-5 sm:p-6">
+        <div className="flex items-center gap-3 mb-5 min-w-0">
+          <div className="w-10 h-10 rounded-full flex items-center justify-center shrink-0"
             style={{ background: 'linear-gradient(135deg, #8B5CF6, #3B82F6)' }}>
             <User className="w-5 h-5 text-white" />
           </div>
-          <div>
-            <p className="font-bold text-sm" style={{ color: 'var(--text-primary)' }}>{user?.name || 'LiquiTrack User'}</p>
-            <p className="text-xs" style={{ color: 'var(--text-tertiary)' }}>📱 +91 {user?.phone}</p>
+          <div className="min-w-0">
+            <p className="font-bold text-sm truncate" style={{ color: 'var(--text-primary)' }}>{user?.name || 'LiquiTrack User'}</p>
+            <p className="text-xs truncate" style={{ color: 'var(--text-tertiary)' }}>📱 +91 {user?.phone}</p>
           </div>
         </div>
 
@@ -148,7 +157,7 @@ function SettingsPanel() {
    MAIN APP (authenticated)
 ══════════════════════════════════════════════════════════ */
 function MainApp() {
-  const { user, loading, logout } = useAuth();
+  const { user, loading } = useAuth();
   const { theme, toggleTheme } = useTheme();
   const [activeTab, setActiveTab] = useState('dashboard');
   const [expenses, setExpenses] = useState([]);
@@ -220,7 +229,7 @@ function MainApp() {
       case 'upload':
         return (
           <motion.div key="upload" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}
-            className="glass-panel rounded-[24px] p-6">
+            className="glass-panel rounded-[24px] p-4 sm:p-6">
             <UploadArea onScanComplete={handleScanComplete} />
           </motion.div>
         );
@@ -246,7 +255,7 @@ function MainApp() {
   };
 
   return (
-    <div className="min-h-screen relative flex flex-col">
+    <div className="min-h-[100dvh] relative flex flex-col">
       <BackgroundEffect />
 
       {/* ── Top Navbar ─────────────────────────────────────── */}
@@ -254,20 +263,20 @@ function MainApp() {
         initial={{ opacity: 0, y: -12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4 }}
-        className="sticky top-0 z-40 glass-nav px-4 md:px-8"
+        className="sticky top-0 z-40 glass-nav px-3 sm:px-4 md:px-8 border-b border-white/10"
       >
-        <div className="max-w-[1400px] mx-auto flex items-center justify-between h-16">
+        <div className="max-w-[1400px] mx-auto flex items-center justify-between gap-2 h-14 sm:h-16">
           {/* Logo */}
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl flex items-center justify-center"
+          <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 shrink-0">
+            <div className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0"
               style={{ background: 'linear-gradient(135deg, #8B5CF6, #3B82F6)', boxShadow: '0 0 18px rgba(139,92,246,0.4)' }}>
               <Droplets className="w-4 h-4 text-white" />
             </div>
-            <span className="font-extrabold text-lg tracking-tight gradient-text">LiquiTrack</span>
+            <span className="font-extrabold text-base sm:text-lg tracking-tight gradient-text whitespace-nowrap">LiquiTrack</span>
           </div>
 
           {/* Desktop nav tabs */}
-          <nav className="hidden md:flex items-center gap-1">
+          <nav className="hidden md:flex items-center gap-1 shrink-0">
             {TABS.map(tab => {
               const Icon = tab.icon;
               const active = activeTab === tab.id;
@@ -276,25 +285,25 @@ function MainApp() {
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
                   whileTap={{ scale: 0.95 }}
-                  className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all"
+                  className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all whitespace-nowrap cursor-pointer"
                   style={{
                     background: active ? 'rgba(139,92,246,0.15)' : 'transparent',
                     color: active ? 'var(--accent-violet)' : 'var(--text-secondary)',
                     border: active ? '1px solid rgba(139,92,246,0.25)' : '1px solid transparent',
                   }}
                 >
-                  <Icon className="w-4 h-4" />
-                  {tab.label}
+                  <Icon className="w-4 h-4 shrink-0" />
+                  <span>{tab.label}</span>
                 </motion.button>
               );
             })}
           </nav>
 
           {/* Right controls */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             {/* Date */}
-            <div className="hidden sm:flex items-center gap-1.5 text-xs font-medium glass-pill">
-              <Calendar className="w-3 h-3" style={{ color: 'var(--text-tertiary)' }} />
+            <div className="hidden sm:flex items-center gap-1.5 text-xs font-medium glass-pill whitespace-nowrap">
+              <Calendar className="w-3 h-3 shrink-0" style={{ color: 'var(--text-tertiary)' }} />
               <span style={{ color: 'var(--text-secondary)' }}>{todayStr}</span>
             </div>
 
@@ -304,7 +313,8 @@ function MainApp() {
               whileTap={{ scale: 0.88 }}
               whileHover={{ scale: 1.06 }}
               transition={{ type: 'spring', stiffness: 400, damping: 18 }}
-              className="w-9 h-9 rounded-xl flex items-center justify-center glass-card"
+              className="w-9 h-9 rounded-xl flex items-center justify-center glass-card shrink-0 cursor-pointer"
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
               title={theme === 'dark' ? 'Switch to light' : 'Switch to dark'}
             >
               <AnimatePresence mode="wait">
@@ -324,7 +334,7 @@ function MainApp() {
       </motion.header>
 
       {/* ── Main content ────────────────────────────────────── */}
-      <main className="flex-1 max-w-[1400px] w-full mx-auto px-4 md:px-8 py-6 pb-24 md:pb-6">
+      <main className="flex-1 max-w-[1400px] w-full mx-auto px-3 sm:px-4 md:px-8 py-4 sm:py-6 pb-28 md:pb-8">
         <AnimatePresence mode="wait">
           {renderTab()}
         </AnimatePresence>
@@ -335,9 +345,10 @@ function MainApp() {
         initial={{ y: 80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.3, type: 'spring', stiffness: 280, damping: 26 }}
-        className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 md:hidden"
+        className="fixed left-1/2 -translate-x-1/2 z-40 md:hidden w-max max-w-[calc(100vw-1.5rem)]"
+        style={{ bottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
       >
-        <div className="flex items-center gap-1 px-3 py-3 rounded-[28px] glass-nav shadow-2xl"
+        <div className="flex items-center gap-1 px-2.5 sm:px-3 py-2 sm:py-2.5 rounded-[26px] glass-nav shadow-2xl"
           style={{ boxShadow: '0 8px 40px rgba(0,0,0,0.3), 0 0 0 1px var(--glass-border)' }}>
           {TABS.map(tab => {
             const Icon = tab.icon;
@@ -347,16 +358,16 @@ function MainApp() {
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
                 whileTap={{ scale: 0.88 }}
-                className="flex flex-col items-center gap-0.5 px-5 py-1.5 rounded-[20px] transition-all"
+                className="flex flex-col items-center gap-0.5 px-4 sm:px-5 py-1.5 rounded-[20px] transition-all whitespace-nowrap cursor-pointer"
                 style={{
                   background: active ? 'rgba(139,92,246,0.18)' : 'transparent',
                   color: active ? 'var(--accent-violet)' : 'var(--text-tertiary)',
                 }}
               >
-                <motion.div animate={{ scale: active ? 1.15 : 1 }} transition={{ type: 'spring', stiffness: 400 }}>
+                <motion.div animate={{ scale: active ? 1.12 : 1 }} transition={{ type: 'spring', stiffness: 400 }}>
                   <Icon className="w-5 h-5" />
                 </motion.div>
-                <span className="text-[0.6rem] font-semibold">{tab.label}</span>
+                <span className="text-[11px] font-semibold leading-none">{tab.label}</span>
               </motion.button>
             );
           })}

@@ -13,7 +13,7 @@ const CATEGORY_COLORS = {
     Education: '#2dd4bf', Electronics: '#a3e635', Other: '#94a3b8',
 };
 
-const inputClass = "w-full px-4 py-3 text-sm font-medium text-slate-900 dark:text-white bg-white/40 dark:bg-white/[0.05] border border-white/40 dark:border-white/[0.08] rounded-[16px] focus:outline-none focus:ring-2 focus:ring-violet-500/50 placeholder:text-slate-400 dark:placeholder:text-slate-600 transition-all";
+const inputClass = "w-full px-4 py-3 text-base sm:text-sm font-medium text-slate-900 dark:text-white bg-white/60 dark:bg-white/[0.05] border border-slate-200/80 dark:border-white/[0.08] rounded-[16px] focus:outline-none focus:ring-2 focus:ring-violet-500/50 placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-all";
 const labelClass = "block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5";
 
 export default function TransactionEditor({ transaction, onSave, onCancel, customCategories = [] }) {
@@ -47,36 +47,30 @@ export default function TransactionEditor({ transaction, onSave, onCancel, custo
     };
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4"
-            style={{ background: 'rgba(5,8,22,0.82)', backdropFilter: 'blur(12px)' }}>
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-2 sm:p-4"
+            style={{ background: 'rgba(5,8,22,0.72)', backdropFilter: 'blur(12px)' }}>
 
             <motion.div
                 initial={{ opacity: 0, scale: 0.92, y: 24 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.92, y: 24 }}
                 transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                className="w-full max-w-2xl relative overflow-y-auto max-h-[90vh]"
-                style={{
-                    background: 'rgba(15,23,42,0.9)',
-                    backdropFilter: 'blur(24px)',
-                    border: '1px solid rgba(255,255,255,0.09)',
-                    borderRadius: '28px',
-                    boxShadow: '0 40px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.04)'
-                }}
+                className="w-full max-w-2xl relative overflow-y-auto max-h-[90dvh] bg-white/95 dark:bg-slate-900/95 border border-slate-200/80 dark:border-white/10 rounded-[24px] sm:rounded-[28px] shadow-2xl"
+                style={{ backdropFilter: 'blur(24px)' }}
             >
                 {/* Top gradient bar */}
-                <div className="absolute top-0 left-0 right-0 h-1 rounded-t-[28px]"
+                <div className="absolute top-0 left-0 right-0 h-1 rounded-t-[24px] sm:rounded-t-[28px]"
                     style={{ background: 'linear-gradient(90deg, #8B5CF6, #3B82F6, #06B6D4)' }} />
 
-                <div className="p-6 md:p-8 space-y-6">
+                <div className="p-5 sm:p-6 md:p-8 space-y-5 sm:space-y-6">
                     {/* Header */}
-                    <div className="flex justify-between items-start">
-                        <div>
-                            <h2 className="text-xl font-extrabold text-white">Confirm Transaction</h2>
-                            <p className="text-xs text-slate-400 mt-1">Verify the details captured from your UPI receipt.</p>
+                    <div className="flex justify-between items-start gap-3">
+                        <div className="min-w-0">
+                            <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Confirm Transaction</h2>
+                            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Verify the details captured from your UPI receipt.</p>
                         </div>
-                        <button onClick={onCancel}
-                            className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 transition-all cursor-pointer">
+                        <button type="button" onClick={onCancel} aria-label="Close editor"
+                            className="p-2 rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-900/5 dark:hover:bg-white/10 transition-all cursor-pointer shrink-0">
                             <X className="w-5 h-5" />
                         </button>
                     </div>
@@ -142,19 +136,17 @@ export default function TransactionEditor({ transaction, onSave, onCancel, custo
                             <div className="flex gap-2 flex-wrap">
                                 {['PhonePe', 'Google Pay', 'Paytm', 'Other'].map(app => (
                                     <motion.button key={app} type="button"
-                                        whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
+                                        whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.95 }}
                                         onClick={() => setPaymentApp(app)}
-                                        className="px-4 py-2 text-xs font-semibold rounded-[14px] border transition-all cursor-pointer"
+                                        className={`px-3.5 sm:px-4 py-2 text-xs font-semibold rounded-[14px] border transition-all cursor-pointer ${
+                                            paymentApp === app
+                                                ? 'text-white border-violet-500/50'
+                                                : 'bg-slate-100/80 dark:bg-white/[0.04] border-slate-200/80 dark:border-white/[0.08] text-slate-600 dark:text-slate-400'
+                                        }`}
                                         style={paymentApp === app ? {
                                             background: 'linear-gradient(135deg, #8B5CF6, #3B82F6)',
-                                            border: '1px solid rgba(139,92,246,0.5)',
-                                            color: '#fff',
                                             boxShadow: '0 4px 16px rgba(139,92,246,0.3)'
-                                        } : {
-                                            background: 'rgba(255,255,255,0.04)',
-                                            border: '1px solid rgba(255,255,255,0.08)',
-                                            color: '#94a3b8'
-                                        }}>
+                                        } : undefined}>
                                         {app}
                                     </motion.button>
                                 ))}
@@ -164,24 +156,23 @@ export default function TransactionEditor({ transaction, onSave, onCancel, custo
                         {/* Category */}
                         <div>
                             <label className={labelClass + " flex items-center gap-1"}>
-                                <Tag className="w-3.5 h-3.5 text-violet-400" /> Category
+                                <Tag className="w-3.5 h-3.5 text-violet-500 dark:text-violet-400" /> Category
                             </label>
-                            <div className="flex flex-wrap gap-2 p-3 rounded-[18px] max-h-[110px] overflow-y-auto"
-                                style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)' }}>
+                            <div className="flex flex-wrap gap-2 p-3 rounded-[18px] max-h-[120px] overflow-y-auto bg-slate-100/70 dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/[0.06]">
                                 {allCategories.map(cat => (
                                     <motion.button key={cat} type="button"
                                         whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}
                                         onClick={() => setCategory(cat)}
-                                        className="px-3 py-1.5 text-[11px] font-semibold rounded-xl border transition-all cursor-pointer"
+                                        className={`px-3 py-1.5 text-[11px] font-semibold rounded-xl border transition-all cursor-pointer ${
+                                            category === cat
+                                                ? ''
+                                                : 'bg-white/80 dark:bg-white/[0.03] border-slate-200/80 dark:border-white/[0.07] text-slate-600 dark:text-slate-400'
+                                        }`}
                                         style={category === cat ? {
                                             background: `${CATEGORY_COLORS[cat] || '#94a3b8'}20`,
-                                            border: `1px solid ${CATEGORY_COLORS[cat] || '#94a3b8'}45`,
-                                            color: CATEGORY_COLORS[cat] || '#94a3b8',
-                                        } : {
-                                            background: 'rgba(255,255,255,0.03)',
-                                            border: '1px solid rgba(255,255,255,0.07)',
-                                            color: '#64748b'
-                                        }}>
+                                            borderColor: `${CATEGORY_COLORS[cat] || '#94a3b8'}45`,
+                                            color: CATEGORY_COLORS[cat] || '#64748b',
+                                        } : undefined}>
                                         {cat}
                                     </motion.button>
                                 ))}
@@ -198,25 +189,23 @@ export default function TransactionEditor({ transaction, onSave, onCancel, custo
 
                         {/* OCR warning */}
                         {(!amount || amount === '0' || !receiver) && (
-                            <div className="flex items-center gap-2.5 p-3 rounded-[14px] text-xs"
-                                style={{ background: 'rgba(245,158,11,0.08)', border: '1px solid rgba(245,158,11,0.2)', color: '#fbbf24' }}>
+                            <div className="flex items-center gap-2.5 p-3 rounded-[14px] text-xs bg-amber-500/10 border border-amber-500/25 text-amber-700 dark:text-amber-400">
                                 <AlertOctagon className="w-4 h-4 shrink-0" />
                                 <span>Please fill in the amount and receiver before saving.</span>
                             </div>
                         )}
 
                         {/* CTA Buttons */}
-                        <div className="flex gap-3 pt-1">
+                        <div className="flex flex-col-reverse sm:flex-row gap-2.5 sm:gap-3 pt-1">
                             <motion.button type="button" whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}
                                 onClick={onCancel}
-                                className="flex-1 py-3 text-sm font-semibold rounded-[18px] border cursor-pointer transition-all"
-                                style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', color: '#94a3b8' }}>
+                                className="sm:flex-1 py-3 text-sm font-semibold rounded-[18px] border border-slate-200/80 dark:border-white/[0.08] bg-slate-100/80 dark:bg-white/[0.04] text-slate-600 dark:text-slate-300 cursor-pointer transition-all">
                                 Discard
                             </motion.button>
                             <motion.button type="submit" whileHover={{ scale: 1.02, y: -1 }} whileTap={{ scale: 0.98 }}
-                                className="flex-[3] py-3 text-sm font-bold text-white rounded-[18px] flex items-center justify-center gap-2 cursor-pointer transition-all"
+                                className="sm:flex-[3] py-3 text-sm font-bold text-white rounded-[18px] flex items-center justify-center gap-2 cursor-pointer transition-all"
                                 style={{ background: 'linear-gradient(135deg, #8B5CF6, #3B82F6)', boxShadow: '0 8px 24px rgba(139,92,246,0.35)' }}>
-                                <Check className="w-4 h-4" /> Confirm &amp; Save Expense
+                                <Check className="w-4 h-4 shrink-0" /> Confirm &amp; Save Expense
                             </motion.button>
                         </div>
                     </form>

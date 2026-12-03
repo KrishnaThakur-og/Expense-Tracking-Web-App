@@ -86,7 +86,7 @@ export default function AuthLayout() {
     const dir = step === STEP.OTP ? 1 : -1;
 
     return (
-        <div className="min-h-screen flex items-center justify-center px-4 relative">
+        <div className={`min-h-[100dvh] flex flex-col items-center justify-center px-4 relative transition-all ${devCode ? 'pt-20 pb-8' : 'py-8'}`}>
             <BackgroundEffect />
 
             {/* ── Dev OTP Toast ────────────────────────────────── */}
@@ -98,18 +98,22 @@ export default function AuthLayout() {
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: -20 }}
                         transition={{ type: 'spring', stiffness: 400, damping: 24 }}
-                        className="fixed top-5 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 px-5 py-3 rounded-2xl glass-panel"
+                        className="fixed top-3 sm:top-5 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-sm flex items-center justify-between gap-2 px-4 py-2.5 rounded-2xl glass-panel"
                     >
-                        <Info className="w-4 h-4 text-amber-400 shrink-0" />
-                        <span className="text-sm font-medium" style={{ color: 'var(--text-secondary)' }}>
-                            Dev mode — Your OTP:&nbsp;
-                        </span>
-                        <span className="text-lg font-extrabold tracking-widest" style={{ color: 'var(--accent-violet)' }}>
-                            {devCode}
-                        </span>
+                        <div className="flex items-center gap-2 min-w-0">
+                            <Info className="w-4 h-4 text-amber-400 shrink-0" />
+                            <span className="text-xs sm:text-sm font-medium truncate" style={{ color: 'var(--text-secondary)' }}>
+                                Dev OTP:
+                            </span>
+                            <span className="text-base sm:text-lg font-extrabold tracking-widest shrink-0" style={{ color: 'var(--accent-violet)' }}>
+                                {devCode}
+                            </span>
+                        </div>
                         <button
+                            type="button"
                             onClick={() => setDevCode('')}
-                            className="ml-1 text-xs opacity-50 hover:opacity-100 transition-opacity"
+                            aria-label="Close OTP notice"
+                            className="p-1 text-xs opacity-60 hover:opacity-100 transition-opacity shrink-0 cursor-pointer"
                             style={{ color: 'var(--text-tertiary)' }}
                         >✕</button>
                     </motion.div>
@@ -121,7 +125,7 @@ export default function AuthLayout() {
                 initial={{ opacity: 0, y: 24, scale: 0.97 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 transition={{ duration: 0.55, ease: [0.34, 1.56, 0.64, 1] }}
-                className="w-full max-w-sm glass-panel rounded-[32px] p-8 relative overflow-hidden"
+                className="w-full max-w-sm glass-panel rounded-[26px] sm:rounded-[32px] p-5 sm:p-8 relative overflow-hidden"
             >
                 {/* Top shine bar */}
                 <div className="absolute top-0 left-8 right-8 h-[1px] rounded-full"
@@ -146,7 +150,7 @@ export default function AuthLayout() {
 
                 {/* Step progress dots */}
                 <div className="flex justify-center gap-2 mb-7">
-                    {[STEP.PHONE, STEP.OTP].map((s, i) => (
+                    {[STEP.PHONE, STEP.OTP].map((s) => (
                         <motion.div
                             key={s}
                             animate={{ width: step === s ? 28 : 8 }}
@@ -226,9 +230,9 @@ export default function AuthLayout() {
                                     <span className="w-5 h-5 rounded-full border-2 border-white/30 border-t-white animate-spin" />
                                 ) : (
                                     <>
-                                        <Phone className="w-4 h-4" />
-                                        Send OTP
-                                        <ArrowRight className="w-4 h-4 ml-auto" />
+                                        <Phone className="w-4 h-4 shrink-0" />
+                                        <span>Send OTP</span>
+                                        <ArrowRight className="w-4 h-4 shrink-0" />
                                     </>
                                 )}
                             </button>

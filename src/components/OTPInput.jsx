@@ -3,17 +3,28 @@ import { motion } from 'framer-motion';
 
 const BOX_COUNT = 6;
 
+function toDigits(val) {
+    const arr = (val || '').split('').slice(0, BOX_COUNT);
+    while (arr.length < BOX_COUNT) arr.push('');
+    return arr;
+}
+
 export default function OTPInput({ value = '', onChange, error = false, disabled = false }) {
-    const [digits, setDigits] = useState(() => {
-        const arr = value.split('').slice(0, BOX_COUNT);
-        while (arr.length < BOX_COUNT) arr.push('');
-        return arr;
-    });
+    const [digits, setDigits] = useState(() => toDigits(value));
     const refs = useRef([]);
+    const onChangeRef = useRef(onChange);
+    onChangeRef.current = onChange;
+
+    // Reset internal boxes when parent clears value (e.g. Resend OTP)
+    useEffect(() => {
+        if (value === '' && digits.some(Boolean)) {
+            setDigits(toDigits(''));
+        }
+    }, [value]);
 
     // Keep parent in sync
     useEffect(() => {
-        onChange?.(digits.join(''));
+        onChangeRef.current?.(digits.join(''));
     }, [digits]);
 
     // If error flips to true, shake all boxes
@@ -21,7 +32,8 @@ export default function OTPInput({ value = '', onChange, error = false, disabled
     useEffect(() => {
         if (error) {
             setShake(true);
-            setTimeout(() => setShake(false), 600);
+            const t = setTimeout(() => setShake(false), 600);
+            return () => clearTimeout(t);
         }
     }, [error]);
 
@@ -78,7 +90,7 @@ export default function OTPInput({ value = '', onChange, error = false, disabled
 
     return (
         <motion.div
-            className="flex gap-3 justify-center"
+            className="flex gap-1.5 sm:gap-2.5 justify-center w-full"
             animate={shake ? { x: [-6, 6, -5, 5, -3, 3, 0] } : { x: 0 }}
             transition={{ duration: 0.5 }}
         >
@@ -89,6 +101,7 @@ export default function OTPInput({ value = '', onChange, error = false, disabled
                     type="text"
                     inputMode="numeric"
                     pattern="\d*"
+                    autoComplete={idx === 0 ? 'one-time-code' : 'off'}
                     maxLength={1}
                     value={d}
                     disabled={disabled}
@@ -96,10 +109,10 @@ export default function OTPInput({ value = '', onChange, error = false, disabled
                     onChange={e => handleChange(e, idx)}
                     onPaste={handlePaste}
                     onFocus={e => e.target.select()}
-                    whileFocus={{ scale: 1.12 }}
+                    whileFocus={{ scale: 1.08 }}
                     transition={{ type: 'spring', stiffness: 400, damping: 18 }}
                     className={[
-                        'w-11 h-14 text-center text-xl font-bold rounded-2xl outline-none',
+                        'flex-1 min-w-0 max-w-[44px] h-12 sm:h-14 text-center text-lg sm:text-xl font-bold rounded-xl sm:rounded-2xl outline-none',
                         'otp-box',
                         error ? 'otp-box--error' : '',
                         d ? 'otp-box--filled' : '',
